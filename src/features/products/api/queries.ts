@@ -27,7 +27,7 @@ const AdminProductsDocument = graphql(/* GraphQL */ `
         regularPrice
         salePrice
         currency
-        thumbnailUrl
+        baseDesignImageUrl
         isActive
         createdAt
         updatedAt
@@ -50,7 +50,7 @@ const AdminProductDocument = graphql(/* GraphQL */ `
         regularPrice
         salePrice
         currency
-        customMode
+        baseDesignImageUrl
         isActive
         createdAt
         updatedAt
@@ -79,6 +79,8 @@ const AdminProductDocument = graphql(/* GraphQL */ `
         isRequired
         minSelect
         maxSelect
+        optionRequiresDescription
+        optionRequiresImage
         sortOrder
         isActive
         optionItems {
@@ -89,23 +91,19 @@ const AdminProductDocument = graphql(/* GraphQL */ `
           priceDelta
           sortOrder
           isActive
-          threeDKey
         }
       }
       customTemplate {
         id
         baseImageUrl
-        freeEditEnabled
+        isActive
         textTokens {
           id
           tokenKey
-          label
           defaultText
           maxLength
           sortOrder
           isRequired
-          textColor
-          textAlign
         }
       }
     }
