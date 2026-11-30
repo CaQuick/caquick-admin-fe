@@ -1,7 +1,6 @@
 import {
   type LucideIcon,
   BriefcaseIcon,
-  InboxIcon,
   LayoutDashboardIcon,
   PackageIcon,
   TagsIcon,
@@ -12,26 +11,19 @@ import {
   MapPinIcon,
   ScrollTextIcon,
   SearchIcon,
-  SettingsIcon,
   ShieldIcon,
   MessageSquareIcon,
   MessagesSquareIcon,
   ShoppingBagIcon,
   StoreIcon,
   UsersIcon,
-  WalletIcon,
 } from 'lucide-react';
-import { type ComponentType } from 'react';
-
-import { TaskCountBadge } from '@/features/tasks';
 
 /** 사이드바 메뉴. 각 영역 PR이 자기 항목을 붙인다 — Link의 to가 라우트 타입으로 검사되므로 있는 경로만 둔다. */
 interface NavItem {
   to:
     | '/'
-    | '/tasks'
     | '/orders'
-    | '/settlements'
     | '/users'
     | '/sellers'
     | '/stores'
@@ -46,12 +38,9 @@ interface NavItem {
     | '/notifications'
     | '/regions'
     | '/audit-logs'
-    | '/admins'
-    | '/settings';
+    | '/admins';
   label: string;
   icon: LucideIcon;
-  /** 메뉴 오른쪽 건수 배지 */
-  badge?: ComponentType;
 }
 export interface NavGroup {
   label: string | null;
@@ -63,9 +52,7 @@ export const NAV_GROUPS: NavGroup[] = [
   {
     label: '운영',
     items: [
-      { to: '/tasks', label: '처리 대기', icon: InboxIcon, badge: TaskCountBadge },
       { to: '/orders', label: '주문', icon: ShoppingBagIcon },
-      { to: '/settlements', label: '정산', icon: WalletIcon },
       { to: '/reports', label: '신고', icon: FlagIcon },
       { to: '/reviews', label: '리뷰', icon: MessageSquareIcon },
       { to: '/review-comments', label: '리뷰 댓글', icon: MessagesSquareIcon },
@@ -93,7 +80,6 @@ export const NAV_GROUPS: NavGroup[] = [
     ],
   },
   { label: '기록', items: [{ to: '/audit-logs', label: '감사 로그', icon: ScrollTextIcon }] },
-  { label: '설정', items: [{ to: '/settings', label: '결제 설정', icon: SettingsIcon }] },
 ];
 
 export function titleFor(pathname: string): string {
